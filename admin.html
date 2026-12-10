@@ -1102,6 +1102,7 @@
 
             <a data-table="foods">美食管理</a>
             <a data-table="trips">行程管理</a>
+            <a href="#inn" data-workspace="inn">INN象管理</a>
             <a data-table="coupons">優惠管理</a>
           </div>
           <div class="nav-group">
@@ -2541,7 +2542,7 @@
             ? initialWorkspace.slice(1)
             : "banners",
         );
-        if (["#submissions", "#audit"].includes(initialWorkspace))
+        if (["#submissions", "#audit", "#inn"].includes(initialWorkspace))
           openWorkspace(initialWorkspace.slice(1));
       }
 
@@ -2823,11 +2824,11 @@ ${warnings.length ? "略過欄位：" + warnings.slice(0, 6).join("；") + (warn
         panel.hidden = false;
         panel.style.display = "block";
         document.getElementById("workspaceTitle").textContent =
-          kind === "audit"
+          kind === "inn" ? "INN象管理" : kind === "audit"
             ? "操作紀錄"
             : "民眾投稿審核";
         const target =
-          (kind === "audit"
+          (kind === "inn" ? "inn-admin.html" : kind === "audit"
             ? "operation-audit.html"
             : "submissions-review.html") + "?embedded=1";
         const frame = document.getElementById("workspaceFrame");

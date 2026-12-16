@@ -166,3 +166,6 @@ body.embedded #submissionStats{flex-basis:100%;width:100%;margin:0 0 2px}
 .admin-bulk-bar #adminBulkMsg{font-size:12px;min-width:0}
 .admin-bulk-bar .content-count-line{margin:0 0 0 auto;padding:0;white-space:nowrap;flex-shrink:0;justify-content:flex-end}
 @media(max-width:850px){.admin-bulk-bar{flex-wrap:wrap}.admin-bulk-bar .content-count-line{margin-left:0;flex-basis:100%;justify-content:flex-start;white-space:normal}}
+
+/* Shared CMS navigation typography; preserve reading-size controls. */
+.side-nav .nav-group a{font-size:16px!important;line-height:1.45!important;min-height:42px!important}.side-nav .nav-group a[data-metro-font-base]{font-size:calc(var(--metro-font-base) * var(--metro-font-factor,1))!important}.side-bottom a,.side-bottom button{font-size:15px}.brand-title{font-size:18px!important}

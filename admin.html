@@ -2828,9 +2828,9 @@ ${warnings.length ? "略過欄位：" + warnings.slice(0, 6).join("；") + (warn
             ? "操作紀錄"
             : "民眾投稿審核";
         const target =
-          (kind === "inn" ? "inn-admin.html" : kind === "audit"
+          (kind === "inn" ? "inn-admin.html?v=20261216-readable" : kind === "audit"
             ? "operation-audit.html"
-            : "submissions-review.html") + "?embedded=1";
+            : "submissions-review.html") + (kind === "inn" ? "&embedded=1" : "?embedded=1");
         const frame = document.getElementById("workspaceFrame");
         if (frame.getAttribute("src") !== target) frame.src = target;
         document

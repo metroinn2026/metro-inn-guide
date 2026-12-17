@@ -29,3 +29,6 @@ body[data-inn-page="exhibition"] .directory-hero,body[data-inn-page="artwork"] .
 @media(max-width:700px){body[data-inn-page="artwork"] .inn-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;gap:10px}body[data-inn-page="artwork"] .inn-controls>.inn-prev{grid-area:1/1}body[data-inn-page="artwork"] .inn-controls>.inn-next{grid-area:1/2}body[data-inn-page="artwork"] .inn-controls>.inn-back{grid-area:2/1}body[data-inn-page="artwork"] .inn-controls>button{grid-area:2/2;border-radius:4px}body[data-inn-page="artwork"] .inn-controls>a,body[data-inn-page="artwork"] .inn-controls>button{padding:10px 8px}}
 
 .inn-controls>button:disabled,.inn-controls>button:disabled:hover{background:#f5f5f5;color:#aaa;border-color:#ddd;cursor:default;opacity:1}.inn-controls>button.inn-prev,.inn-controls>button.inn-next{border-radius:4px}@media(max-width:700px){body[data-inn-page="artwork"] .inn-controls>button.inn-prev{grid-area:1/1}body[data-inn-page="artwork"] .inn-controls>button.inn-next{grid-area:1/2}}
+
+/* Exhibition dates reuse the existing event status palette. */
+.inn-exhibition-date{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}.inn-exhibition-date .event-status{line-height:1.4;flex:none}

@@ -2705,7 +2705,7 @@
         document.getElementById("categoryExportBtn").disabled = busy;
       }
       function openCategoryImport() {
-        if (bulkDataBusy || !["spots", "foods", "trips"].includes(currentTable))
+        if (bulkDataBusy || !["spots", "foods", "trips", "events"].includes(currentTable))
           return;
         bulkInput.value = "";
         bulkInput.click();
@@ -2752,7 +2752,7 @@ ${warnings.length ? "略過欄位：" + warnings.slice(0, 6).join("；") + (warn
               result.created +
               " 筆／更新 " +
               result.updated +
-              " 筆。已讀回核對交通及行程欄位。" +
+              (table === "events" ? " 筆。新活動為草稿，請確認後再上架。" : " 筆。已讀回核對交通及行程欄位。") +
               (warnings.length
                 ? " 有 " +
                   warnings.length +
@@ -2776,7 +2776,7 @@ ${warnings.length ? "略過欄位：" + warnings.slice(0, 6).join("；") + (warn
         }
       });
       async function exportCategoryExcel() {
-        if (bulkDataBusy || !["spots", "foods", "trips"].includes(currentTable))
+        if (bulkDataBusy || !["spots", "foods", "trips", "events"].includes(currentTable))
           return;
         const table = currentTable;
         setBulkBusy(true);
@@ -2793,7 +2793,7 @@ ${warnings.length ? "略過欄位：" + warnings.slice(0, 6).join("；") + (warn
               count +
               " 筆" +
               MetroBulkData.CATEGORIES[table] +
-              "資料（含未上架）。交通、行程分段及延伸閱讀分列在不同工作表。",
+              (table === "events" ? "資料（含未上架）。" : "資料（含未上架）。交通、行程分段及延伸閱讀分列在不同工作表。"),
           );
         } catch (error) {
           showBulkMessage("匯出失敗：" + (error?.message || error));
@@ -3146,7 +3146,7 @@ ${warnings.length ? "略過欄位：" + warnings.slice(0, 6).join("；") + (warn
           "coupons",
           "news",
         ].includes(table);
-        const categoryWorkflow = ["spots", "foods", "trips"].includes(table);
+        const categoryWorkflow = ["spots", "foods", "trips", "events"].includes(table);
         document.getElementById("directorySettingsBtn").hidden =
           !directoryWorkflow;
         document.getElementById("categoryImportBtn").hidden = !categoryWorkflow;
